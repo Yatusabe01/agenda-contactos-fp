@@ -1,0 +1,9 @@
+*
+!.gitignore
+!.gitkeep
+!usuarios/
+!contactos/
+usuarios/*
+!usuarios/.gitkeep
+contactos/*
+!contactos/.gitkeep
