@@ -119,13 +119,13 @@ onMounted(loadContact)
 
             <div class="form-group">
               <label class="label" for="apellido">Apellido <span class="optional">(opcional)</span></label>
-              <input id="apellido" v-model="form.apellido" class="input" type="text" maxlength="100" />
-              <span class="field-error"> </span>
+              <input id="apellido" v-model="form.apellido" class="input" :class="{ error: errors.apellido }" type="text" maxlength="100" />
+              <span class="field-error">{{ errors.apellido || ' ' }}</span>
             </div>
 
             <div class="form-group">
               <label class="label" for="telefono">Teléfono *</label>
-              <input id="telefono" v-model="form.telefono" class="input" :class="{ error: errors.telefono }" type="text" maxlength="20" />
+              <input id="telefono" v-model="form.telefono" class="input" :class="{ error: errors.telefono }" type="tel" inputmode="tel" pattern="[0-9+\-() ]*" title="Solo números y los símbolos +, espacios, - o ()." maxlength="20" />
               <span class="field-error">{{ errors.telefono || ' ' }}</span>
             </div>
 

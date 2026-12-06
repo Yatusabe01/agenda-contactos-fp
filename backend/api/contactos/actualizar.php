@@ -11,8 +11,10 @@ $id = validar_id_positivo(
     'El id del contacto es inválido.'
 );
 
-$nombre = clean_text(isset($_POST['nombre']) ? $_POST['nombre'] : '');
-$apellido = clean_text(isset($_POST['apellido']) ? $_POST['apellido'] : '');
+$nombreRaw = isset($_POST['nombre']) && is_string($_POST['nombre']) ? trim($_POST['nombre']) : '';
+$apellidoRaw = isset($_POST['apellido']) && is_string($_POST['apellido']) ? trim($_POST['apellido']) : '';
+$nombre = clean_text($nombreRaw);
+$apellido = clean_text($apellidoRaw);
 $telefono = clean_text(isset($_POST['telefono']) ? $_POST['telefono'] : '');
 $emailRaw = isset($_POST['email']) && is_string($_POST['email']) ? trim($_POST['email']) : '';
 $email = clean_text($emailRaw);
@@ -27,8 +29,16 @@ if (mb_strlen($nombre) > 100) {
     json_fail('El nombre no puede superar los 100 caracteres.', 400);
 }
 
+if (!preg_match("/^[\p{L}\p{M} '.\-]+$/u", $nombreRaw)) {
+    json_fail('El nombre solo debe contener letras.', 400);
+}
+
 if ($apellido !== '' && mb_strlen($apellido) > 100) {
     json_fail('El apellido no puede superar los 100 caracteres.', 400);
+}
+
+if ($apellidoRaw !== '' && !preg_match("/^[\p{L}\p{M} '.\-]+$/u", $apellidoRaw)) {
+    json_fail('El apellido solo debe contener letras.', 400);
 }
 
 if ($telefono === '') {
@@ -37,6 +47,16 @@ if ($telefono === '') {
 
 if (mb_strlen($telefono) > 20) {
     json_fail('El teléfono no puede superar los 20 caracteres.', 400);
+}
+
+if (!preg_match('/^[0-9+\-() ]+$/', $telefono)) {
+    json_fail('El teléfono solo debe contener números y puede incluir +, espacios, - o ().', 400);
+}
+
+$telefonoDigitos = preg_replace('/\D/', '', $telefono);
+
+if (mb_strlen($telefonoDigitos) < 7 || mb_strlen($telefonoDigitos) > 15) {
+    json_fail('El teléfono debe tener entre 7 y 15 dígitos.', 400);
 }
 
 if ($emailRaw !== '' && !filter_var($emailRaw, FILTER_VALIDATE_EMAIL)) {

@@ -17,6 +17,14 @@ if (mb_strlen($nombre) > 50) {
     json_fail('El nombre de usuario no puede superar los 50 caracteres.', 400);
 }
 
+if (mb_strlen($nombre) < 3) {
+    json_fail('El nombre de usuario debe tener al menos 3 caracteres.', 400);
+}
+
+if (!preg_match('/^[\p{L}\p{N}._\-]+$/u', $nombre)) {
+    json_fail('El nombre de usuario solo puede contener letras, números, punto, guion y guion bajo (sin espacios).', 400);
+}
+
 if ($password !== '' && mb_strlen($password) < 6) {
     json_fail('La contraseña debe tener al menos 6 caracteres.', 400);
 }
