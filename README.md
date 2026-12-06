@@ -15,7 +15,7 @@ Aplicación web desacoplada para gestionar contactos por usuario. El frontend en
 ## Enlaces
 
 - Repositorio: https://github.com/Yatusabe01/agenda-contactos-fp
-- Frontend (GitHub Pages): https://yatusabe01.github.io/Agenda-de-Contactos/
+- Frontend (GitHub Pages): https://yatusabe01.github.io/agenda-contactos-fp/
 - Backend (hosting PHP / API): https://agenda-contactos.alwaysdata.net/backend/api
 
 ## Arquitectura
