@@ -59,6 +59,8 @@ async function onSubmit() {
   }
 }
 </script>
+
+<template>
   <section>
     <div class="page-header">
       <div>
@@ -73,6 +75,59 @@ async function onSubmit() {
         <div v-if="serverError" class="alert alert-error">{{ serverError }}</div>
         <div v-if="successMessage" class="alert alert-success">{{ successMessage }}</div>
 
+        <form @submit.prevent="onSubmit" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="label" for="nombre">Nombre *</label>
+              <input id="nombre" v-model="form.nombre" class="input" :class="{ error: errors.nombre }" type="text" maxlength="100" placeholder="Nombre" />
+              <span class="field-error">{{ errors.nombre || ' ' }}</span>
+            </div>
+
+            <div class="form-group">
+              <label class="label" for="apellido">Apellido <span class="optional">(opcional)</span></label>
+              <input id="apellido" v-model="form.apellido" class="input" type="text" maxlength="100" placeholder="Apellido" />
+              <span class="field-error"> </span>
+            </div>
+
+            <div class="form-group">
+              <label class="label" for="telefono">Teléfono *</label>
+              <input id="telefono" v-model="form.telefono" class="input" :class="{ error: errors.telefono }" type="text" maxlength="20" placeholder="Ej. 809-555-1234" />
+              <span class="field-error">{{ errors.telefono || ' ' }}</span>
+            </div>
+
+            <div class="form-group">
+              <label class="label" for="email">Correo electrónico <span class="optional">(opcional)</span></label>
+              <input id="email" v-model="form.email" class="input" :class="{ error: errors.email }" type="email" maxlength="120" placeholder="correo@ejemplo.com" />
+              <span class="field-error">{{ errors.email || ' ' }}</span>
+            </div>
+
+            <div class="form-group full">
+              <label class="label" for="direccion">Dirección <span class="optional">(opcional)</span></label>
+              <input id="direccion" v-model="form.direccion" class="input" type="text" maxlength="255" placeholder="Dirección" />
+              <span class="field-error"> </span>
+            </div>
+
+            <div class="form-group full">
+              <label class="label" for="notas">Notas <span class="optional">(opcional)</span></label>
+              <textarea id="notas" v-model="form.notas" class="textarea" placeholder="Notas adicionales"></textarea>
+              <span class="field-error"> </span>
+            </div>
+
+            <div class="form-group full">
+              <label class="label" for="foto">Foto * </label>
+              <input id="foto" class="input" :class="{ error: errors.foto }" type="file" accept="image/jpeg,image/png,image/webp" @change="onFileChange" />
+              <span class="field-hint">Obligatoria. JPG, PNG o WEBP. Máximo 2 MB.</span>
+              <span class="field-error">{{ errors.foto || ' ' }}</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <RouterLink class="btn btn-secondary" to="/contactos">Cancelar</RouterLink>
+            <button class="btn btn-primary" type="submit" :disabled="loading">
+              {{ loading ? 'Guardando...' : 'Guardar contacto' }}
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </section>
